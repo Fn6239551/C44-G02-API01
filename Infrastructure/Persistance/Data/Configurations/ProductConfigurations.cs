@@ -11,6 +11,8 @@ namespace Persistance.Data.Configurations
 {
     public class ProductConfigurations : IEntityTypeConfiguration<Domain.Entities.Product>
     {
+
+
         public void Configure(EntityTypeBuilder<Product> builder)
         {
             #region Product
