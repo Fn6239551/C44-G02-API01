@@ -13,7 +13,7 @@ namespace Persistance.Repositories
     public class UnitOfWork : IUnitOfWork
     {
         private readonly StoreContext _storeContext;
-        private readonly ConcurrentDictionary<Type, object> _repositories;
+        private readonly ConcurrentDictionary<Type, object> _repositories = [] ;
         public UnitOfWork(StoreContext storeContext) {
             _storeContext = storeContext;
             _repositories = new();

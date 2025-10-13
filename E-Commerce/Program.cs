@@ -2,7 +2,9 @@
 using Domain.Contracts;
 using Microsoft.EntityFrameworkCore;
 using Persistance;
+using Persistance.Repositories;
 using System.Threading.Tasks;
+using Persistance.Repositories;
 
 namespace E_Commerce
 {
@@ -22,6 +24,10 @@ namespace E_Commerce
             {
                 options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"));
             });
+            builder.Services.AddAutoMapper(x=>x.AddProfile(new Service.MappingProfiles()));
+            builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
+
+            builder.Services.AddScoped<ServiceAbstraction.IServiceManger,Service.ServiceManger>();
             #endregion
 
             // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
