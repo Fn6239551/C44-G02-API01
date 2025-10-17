@@ -11,6 +11,8 @@ namespace Service.Specifications
 {
     public class SpecificationEvaluator
     {
+
+
         public static IQueryable<TEntity> CreateQuery<TEntity,TKey>(
             IQueryable<TEntity> inputQuery,
             ISpecifications<TEntity, TKey> specifications)
