@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using ServiceAbstraction;
+using Shared;
 using Shared.DTOS;
 using System;
 using System.Collections.Generic;
@@ -15,9 +16,9 @@ namespace Persentation.Controllers
     {
         [HttpGet]
         //Get All Products
-        public async Task<ActionResult<IEnumerable<ProductDto>>> GetAllProducts()
+        public async Task<ActionResult<IEnumerable<ProductDto>>> GetAllProducts([FromQuery] ProductQueryParams queryParams)
         {
-            var products =await _serviceManger.ProductService.GetAllProductsAsync();
+            var products =await _serviceManger.ProductService.GetAllProductsAsync(queryParams); 
             return Ok(products);
         }
 

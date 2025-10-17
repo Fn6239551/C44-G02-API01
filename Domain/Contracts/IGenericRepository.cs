@@ -11,6 +11,11 @@ namespace Domain.Contracts
     {
         Task<IEnumerable<TEntity>> GetAllAsync(bool TrackChanges);
         Task<TEntity> GetByIdAsync(TKey Id);
+        #region WithSpecifications
+        Task<IEnumerable<TEntity>> GetAllAsync(ISpecifications<TEntity, TKey> specifications);
+        Task<TEntity?> GetByIdAsync(ISpecifications<TEntity, TKey> specifications);
+        #endregion
+
         Task AddAsync(TEntity entity);
         void Update(TEntity entity);
         void Delete(TEntity entity);

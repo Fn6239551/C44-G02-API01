@@ -18,6 +18,7 @@ namespace E_Commerce
 
             builder.Services.AddControllers();
             #region Configure Services
+           // builder.Services.AddScoped<IDataSeeding, DataSeeding>();
             builder.Services.AddScoped<IDbInitializer,Dbinitalizer>();
 
             builder.Services.AddDbContext<Persistance.Data.StoreContext>(options =>
@@ -26,8 +27,8 @@ namespace E_Commerce
             });
             builder.Services.AddAutoMapper(x=>x.AddProfile(new Service.MappingProfiles()));
             builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
-
             builder.Services.AddScoped<ServiceAbstraction.IServiceManger,Service.ServiceManger>();
+            //builder.Services.AddTransient<PictureUrlReselver>();
             #endregion
 
             // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle

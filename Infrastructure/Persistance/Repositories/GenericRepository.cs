@@ -7,6 +7,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Service.Specifications;
 
 namespace Persistance.Repositories
 {
@@ -34,5 +35,18 @@ namespace Persistance.Repositories
         => await _storeContext.Set<TEntity>().FindAsync(Id);
         public void Update(TEntity entity)
         =>  _storeContext.Set<TEntity>().Update(entity);
+
+        #region WithSpecifications
+
+      public async Task<IEnumerable<TEntity>> GetAllAsync(ISpecifications<TEntity, TKey> specifications)
+        {
+            return await SpecificationEvaluator.CreateQuery(_storeContext.Set<TEntity>(), specifications).ToListAsync();
+        }
+
+     public  async Task<TEntity?> GetByIdAsync(ISpecifications<TEntity, TKey> specifications)
+        {
+            return await SpecificationEvaluator.CreateQuery(_storeContext.Set<TEntity>(), specifications).FirstOrDefaultAsync();
+        } 
+        #endregion
     }
 }
