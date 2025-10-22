@@ -6,6 +6,8 @@ using System.Threading.Tasks;
 
 namespace Domain.Exceptions
 {
+
+
      public abstract class NotFoundExecption(string Message):Exception(Message)
     {
         }
