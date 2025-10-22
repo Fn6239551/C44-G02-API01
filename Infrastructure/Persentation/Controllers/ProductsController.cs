@@ -16,7 +16,7 @@ namespace Persentation.Controllers
     {
         [HttpGet]
         //Get All Products
-        public async Task<ActionResult<IEnumerable<ProductDto>>> GetAllProducts([FromQuery] ProductQueryParams queryParams)
+        public async Task<ActionResult<PaginateResult<ProductDto>>> GetAllProducts([FromQuery] ProductQueryParams queryParams)
         {
             var products =await _serviceManger.ProductService.GetAllProductsAsync(queryParams); 
             return Ok(products);

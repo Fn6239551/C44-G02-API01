@@ -29,10 +29,11 @@ namespace Service.Specifications
             if (specifications.OrderByDescending != null)
                 query = query.OrderByDescending(specifications.OrderByDescending);
 
-            //if (specifications.IsPagingEnabled)
-            //    query = query.Skip(specifications.Skip).Take(specifications.Take);
-
-            //query = specifications.Includes.Aggregate(query, (current, include) => current.Include(include));
+            if (specifications.IsPagingEnabled)
+            {
+                query = query.Skip(specifications.Skip).Take(specifications.Take);
+            }
+           // query = specifications.Includes.Aggregate(query, (current, include) => current.Include(include));
             if (specifications.IncludeExpressions is not null && specifications.IncludeExpressions.Count > 0)
             {
                 query = specifications.IncludeExpressions.Aggregate(query, (CurrentQuery, IncludeExp) => CurrentQuery.Include(IncludeExp));

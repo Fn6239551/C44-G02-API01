@@ -1,6 +1,7 @@
 ﻿using AutoMapper;
 using Domain.Contracts;
 using Domain.Entities;
+using Domain.Exceptions;
 using Service.Specifications;
 using ServiceAbstraction;
 using Shared;
@@ -32,11 +33,16 @@ namespace Service
             
         }
 
-        public async Task<IEnumerable<ProductDto>> GetAllProductsAsync( ProductQueryParams queryParams)
+        public async Task<PaginateResult<ProductDto>> GetAllProductsAsync( ProductQueryParams queryParams)
         {
+            var Repo=_unitOfWork.GetRepository<Product, int>();
             var Specifications = new ProductWithBrandandTypeSpecification(queryParams);
-            var Products = await _unitOfWork.GetRepository<Product, int>().GetAllAsync(Specifications);
-            return _mapper.Map<IEnumerable<Product>,IEnumerable<ProductDto>> (Products);
+            var Products = await Repo.GetAllAsync(Specifications);
+            var Data= _mapper.Map<IEnumerable<Product>,IEnumerable<ProductDto>> (Products);
+            var ProductCount=Products.Count();
+            var CountSpc = new ProductCountSpecifications(queryParams);
+            var TotalCount=await Repo.CountAsync(CountSpc);
+            return new PaginateResult<ProductDto> ( ProductCount, queryParams.PageIndex,0,Data );
         }
 
         public Task<IEnumerable<ProductDto>> GetAllProductsAsync()
@@ -56,6 +62,10 @@ namespace Service
         {
             var Specifications = new ProductWithBrandandTypeSpecification(Id);
             var Product = await _unitOfWork.GetRepository<Product, int>().GetByIdAsync(Specifications);
+            if(Product == null)
+            {
+                throw new ProductNotFoundException(Id);
+            }
             return _mapper.Map<Product, ProductDto>(Product);
 
         }

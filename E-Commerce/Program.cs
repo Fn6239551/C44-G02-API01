@@ -1,10 +1,11 @@
 
 using Domain.Contracts;
+using E_Commerce.CustomMiddleware;
 using Microsoft.EntityFrameworkCore;
 using Persistance;
 using Persistance.Repositories;
-using System.Threading.Tasks;
 using Persistance.Repositories;
+using System.Threading.Tasks;
 
 namespace E_Commerce
 {
@@ -37,7 +38,7 @@ namespace E_Commerce
 
             var app = builder.Build();
             await InitializeDbAsync (app);
-
+            app.UseMiddleware<CustomExceptionHandlerMiddleware>();
             // Configure the HTTP request pipeline.
             if (app.Environment.IsDevelopment())
             {

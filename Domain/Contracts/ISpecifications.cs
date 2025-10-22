@@ -16,9 +16,9 @@ namespace Domain.Contracts
         Expression<Func<TEntity, object>> OrderBy { get; }
         Expression<Func<TEntity, object>> OrderByDescending { get; }
         #endregion
-        //int Take { get; }
-        //int Skip { get; }
-        //bool IsPagingEnabled { get; }
+        int Take { get; }
+        int Skip { get; }
+        bool IsPagingEnabled { get; }
     }
 
 }

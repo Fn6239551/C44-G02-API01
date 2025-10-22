@@ -31,10 +31,18 @@ namespace Service.Specifications
 
         protected void AddOrderByDescending(Expression<Func<TEntity, object>>orderByDescendingExp)=> OrderByDescending=orderByDescendingExp;
 
-        //public int Take => throw new NotImplementedException();
+        public int Take { get; private set; }
 
-        //public int Skip => throw new NotImplementedException();
+        public int Skip { get; private set; }
 
-        //public bool IsPagingEnabled => throw new NotImplementedException();
+        public bool IsPagingEnabled { get;  set; }
+
+        protected  void ApplyPagination (int PageSize,int PageIndex)
+        {
+            IsPagingEnabled = true;
+            Take = PageSize;
+            Skip = (PageIndex - 1) * PageSize;     
+        }
+
     }
 }

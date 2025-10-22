@@ -37,9 +37,11 @@ namespace Service.Specifications
                     break;
 
             }
-            
+
             #endregion
+            ApplyPagination(queryParams.PageSize, queryParams.PageIndex);
         }
+         
         //GetByID
         public ProductWithBrandandTypeSpecification(int id) : base(p => p.Id == id)
         {
