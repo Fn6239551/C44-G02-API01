@@ -4,10 +4,10 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Domain.Entities
+namespace Domain.Entities.ProductModule
 {
     public class ProductType : BaseEntity<int>
     {
-        public string Name { get; set; }
+        public string Name { get; set; } = null!;
     }
 }

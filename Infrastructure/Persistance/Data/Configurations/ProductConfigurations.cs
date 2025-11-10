@@ -1,4 +1,4 @@
-﻿using Domain.Entities;
+﻿using Domain.Entities.ProductModule;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using System;
@@ -9,7 +9,7 @@ using System.Threading.Tasks;
 
 namespace Persistance.Data.Configurations
 {
-    public class ProductConfigurations : IEntityTypeConfiguration<Domain.Entities.Product>
+    public class ProductConfigurations : IEntityTypeConfiguration<Product>
     {
 
 

@@ -4,11 +4,11 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Domain.Contracts
+namespace Domain.Exceptions
 {
-    public interface IDbInitializer
-    {
-        public Task InitializeAsync();
 
+
+     public  class NotFoundExecption(string Message):Exception(Message)
+    {
     }
 }
