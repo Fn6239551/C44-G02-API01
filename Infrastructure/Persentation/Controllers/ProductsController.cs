@@ -17,7 +17,6 @@ namespace Persentation.Controllers
     public class ProductsController:APIBaseController
     {
         private readonly IServiceManger _serviceManger;
-
         public ProductsController(IServiceManger serviceManger)
         {
             _serviceManger = serviceManger;

@@ -6,8 +6,8 @@ using System.Threading.Tasks;
 
 namespace Domain.Exceptions
 {
-    public sealed class UserNotFoundException : Exception
+    public sealed class UserNotFoundException(string Email) : NotFoundExecption($"User With Email {Email} Is Not Found")
     {
-        public UserNotFoundException(string Email) : base($"User with Email:{Email}Is not found") { }
+        
     }
 }

@@ -28,7 +28,7 @@ namespace Service
         {
            
             var Repo = _unitOfWork.GetRepository<ProductBrand, int>();
-            var Brands =await Repo.GetAllAsync(false);
+            var Brands =await Repo.GetAllAsync();
            return _mapper.Map<IEnumerable<ProductBrand>,IEnumerable<BrandDto>>(Brands);
             
         }
@@ -45,15 +45,12 @@ namespace Service
             return new PaginateResult<ProductDto> ( ProductCount, queryParams.PageIndex,0,Data );
         }
 
-        public Task<IEnumerable<ProductDto>> GetAllProductsAsync()
-        {
-            throw new NotImplementedException();
-        }
+       
 
         public async Task<IEnumerable<TypeDto>> GetAllTypesAsync()
         {
 
-            var Types = await _unitOfWork.GetRepository<ProductType, int>().GetAllAsync(false);
+            var Types = await _unitOfWork.GetRepository<ProductType, int>().GetAllAsync();
             return _mapper.Map<IEnumerable<ProductType>, IEnumerable<TypeDto>>(Types);
 
         }
@@ -62,12 +59,12 @@ namespace Service
         {
             var Specifications = new ProductWithBrandandTypeSpecification(Id);
             var Product = await _unitOfWork.GetRepository<Product, int>().GetByIdAsync(Specifications);
-            if(Product == null)
+            if (Product is null)
             {
                 throw new ProductNotFoundException(Id);
             }
-            return _mapper.Map<Product, ProductDto>(Product);
 
+            return _mapper.Map<Product, ProductDto>(Product);
         }
     }
 }

@@ -6,6 +6,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Text.Json;
 
 namespace Persistance.Repositories
 {
@@ -32,7 +33,7 @@ namespace Persistance.Repositories
             if (Basket.IsNullOrEmpty) return null;
             else
             {
-                return System.Text.Json.JsonSerializer.Deserialize<CustomerBasket>(Basket);
+                return JsonSerializer.Deserialize<CustomerBasket>(Basket);
             }
 
         }

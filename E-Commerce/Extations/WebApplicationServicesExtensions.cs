@@ -14,9 +14,9 @@ namespace E_Commerce.Extations
         {
 
             using var scope = app.Services.CreateScope();
-            var dbInitializer = scope.ServiceProvider.GetRequiredService<IDbInitializer>();
-            await dbInitializer.InitializeAsync();
-            await dbInitializer.IdentityDataSeed();
+            var dbInitializer = scope.ServiceProvider.GetRequiredService<IDataSeeding>();
+            await dbInitializer.DataSeedAsync();
+            await dbInitializer.IdentityDataSeedAsync();
            
            return app;
         }

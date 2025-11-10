@@ -2,6 +2,7 @@
 using Domain.Identity_Module;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using Persistance.Data.Identity;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -44,50 +45,72 @@ namespace Persistance.Data.Seeding
             await _storeContext.Database.MigrateAsync();
             #endregion
 
-            await IdentityDataSeed();
+            await IdentityDataSeedAsync();
         }
         #region Seeding Data
 
         #endregion
 
 
-        public async Task IdentityDataSeed()
+
+        public async Task IdentityDataSeedAsync()
         {
             try
             {
+                // Apply pending migrations for Identity DB
+                var identityPendingMigrations = await _identityContext.Database.GetPendingMigrationsAsync();
+                if (identityPendingMigrations.Any())
+                {
+                    await _identityContext.Database.MigrateAsync();
+                }
+
+                // Seed Roles
                 if (!_roleManager.Roles.Any())
                 {
                     await _roleManager.CreateAsync(new IdentityRole("Admin"));
                     await _roleManager.CreateAsync(new IdentityRole("SuperAdmin"));
+                    await _roleManager.CreateAsync(new IdentityRole("Customer"));
                 }
+
+                // Seed Users
                 if (!_userManager.Users.Any())
                 {
-                    var User01 = new ApplicationUser()
+                    var admin = new ApplicationUser
                     {
-                        Email = "mohamed@example.com",
-                        DisplayName = "Mohamed",
-                        PhoneNumber = "123456789",
-                        UserName = "MohamedAli",
-                        EmailConfirmed = true
+                        UserName = "admin@shop.com",
+                        Email = "admin@shop.com",
+                        EmailConfirmed = true,
+                        DisplayName = "Admin"
                     };
-                    var User02 = new ApplicationUser()
-                    {
-                        Email = "Salma@example.com",
-                        DisplayName = "Salma Ali",
-                        PhoneNumber = "123456789",
-                        UserName = "Salma Ali",
-                        EmailConfirmed = true
-                    };
-                    await _userManager.CreateAsync(User01, "P@ssw0rd");
-                    await _userManager.CreateAsync(User02, "P@ssw0rd");
-                    //--------------------------------------Add To Role
-                    await _userManager.AddToRoleAsync(User01, "Admin");
-                    await _userManager.AddToRoleAsync(User02, "SuperAdmin");
 
+                    var result = await _userManager.CreateAsync(admin, "Admin@123");
+
+                    if (result.Succeeded)
+                    {
+                        await _userManager.AddToRoleAsync(admin, "Admin");
+                    }
+
+                    var user = new ApplicationUser
+                    {
+                        UserName = "user@shop.com",
+                        Email = "user@shop.com",
+                        EmailConfirmed = true,
+                        DisplayName = "Customer"
+                    };
+
+                    var result2 = await _userManager.CreateAsync(user, "User@123");
+                    if (result2.Succeeded)
+                    {
+                        await _userManager.AddToRoleAsync(user, "Customer");
+                    }
                 }
-            } catch (Exception) {
-                throw;    
+            }
+            catch (Exception ex)
+            {
+                throw new Exception($"Error while seeding Identity Data: {ex.Message}");
             }
         }
+
+
     }
 }

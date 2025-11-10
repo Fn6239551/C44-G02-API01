@@ -8,7 +8,7 @@ namespace Domain.Exceptions
 {
 
 
-     public abstract class NotFoundExecption(string Message):Exception(Message)
+     public  class NotFoundExecption(string Message):Exception(Message)
     {
-        }
-        }
+    }
+}

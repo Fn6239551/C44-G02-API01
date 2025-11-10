@@ -8,16 +8,16 @@ namespace Domain.Entities.ProductModule
 {
     public class Product:BaseEntity<int>
     {
-        public string Name { get; set; }
-        public string Description { get; set; }
-        public string PictureUrl { get; set; }
+        public string Name { get; set; }=string.Empty;
+        public string Description { get; set; } = string.Empty;
+        public string PictureUrl { get; set; } = string.Empty;
         public decimal Price { get; set; }
         #region ProductType
-        public ProductType ProductType { get; set; }
-        public int TypeId { get; set; } 
+        public ProductType ProductType { get; set; } = null!;
+        public int TypeId { get; set; }
         #endregion
         #region ProductBrand
-        public ProductBrand ProductBrand { get; set; }
+        public ProductBrand ProductBrand { get; set; } = null!;
         public int BrandId { get; set; } 
         #endregion
     }

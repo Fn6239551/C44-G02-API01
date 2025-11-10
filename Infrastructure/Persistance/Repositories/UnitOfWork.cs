@@ -1,5 +1,6 @@
 ﻿using Domain.Contracts;
 using Domain.Entities;
+using Microsoft.EntityFrameworkCore;
 using Persistance.Data;
 using System;
 using System.Collections.Concurrent;
@@ -13,24 +14,26 @@ namespace Persistance.Repositories
     public class UnitOfWork : IUnitOfWork
     {
         private readonly StoreContext _storeContext;
-        private readonly ConcurrentDictionary<Type, object> _repositories = [] ;
+        private readonly Dictionary<string, object> _Repositories = [];
         public UnitOfWork(StoreContext storeContext) {
             _storeContext = storeContext;
-            _repositories = new();
+            _Repositories = new();
         }
-        public IGenericRepository<TEntity, TKey> GetRepository<TEntity, TKey>() where TEntity : BaseEntity<TKey>
-        { 
-        //    var typeName = typeof(TEntity).Name;
-        //    if (!_repositories.ContainsKey(typeName))
-        //        return (IGenericRepository<TEntity, TKey>)_repositories[typeName];
+        public IGenericRepository<TEntity, Tkey> GetRepository<TEntity, Tkey>() where TEntity : BaseEntity<Tkey>
+        {
+            var TypeName = typeof(TEntity).Name; 
+            if (_Repositories.TryGetValue(TypeName, out object? value))
 
-        //    var repositoryInstance = new GenericRepository<TEntity, TKey>(_storeContext);
-        //    _repositories.GetOrAdd(typeName, repositoryInstance);
-        //    return repositoryInstance;
-        return (IGenericRepository<TEntity, TKey>)_repositories.GetOrAdd(typeof(TEntity), 
-            _ => new GenericRepository<TEntity, TKey>(_storeContext));
+                return (IGenericRepository<TEntity, Tkey>)value;
+            else
+            {
+              
+                var Repo = new GenericRepository<TEntity, Tkey>(_storeContext);
+                   _Repositories["TypeName"] = Repo;
+              
+                return Repo;
+            }
         }
-
         public async Task<int> SaveChangesAsync()
         =>await _storeContext.SaveChangesAsync();
     }

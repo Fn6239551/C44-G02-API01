@@ -4,6 +4,8 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Persistance;
 using Persistance.Data;
+using Persistance.Data.Identity;
+using Persistance.Data.Seeding;
 using Persistance.Repositories;
 
 namespace E_Commerce.Extations
@@ -12,7 +14,7 @@ namespace E_Commerce.Extations
     {
         public static IServiceCollection AddInfraStructureServices(this IServiceCollection Services,IConfiguration configuration)
         {
-           Services.AddScoped<IDbInitializer, Dbinitalizer>();
+           Services.AddScoped<IDataSeeding, DataSeeding>();
            Services.AddScoped<IUnitOfWork, UnitOfWork>();
            Services.AddDbContext<Persistance.Data.StoreContext>(options =>
             {

@@ -11,17 +11,13 @@ namespace Service.Specifications
 {
     public abstract class BaseSpecification<TEntity, TKey> : ISpecifications<TEntity, TKey> where TEntity : BaseEntity<TKey>
     {
-        public BaseSpecification(Expression <Func<TEntity,bool>> CriteraExpression)
+        protected BaseSpecification(Expression <Func<TEntity,bool>> CriteraExpression)
         {
             Criteria = CriteraExpression;
         }
         public Expression<Func<TEntity, bool>>? Criteria { get; private set; }
 
         public List<Expression<Func<TEntity, object>>> IncludeExpressions { get; } = [];
-        protected void AddInclude (Expression<Func<TEntity, object>> includeExpressions)
-        {
-            IncludeExpressions.Add(includeExpressions);
-        }
 
         public Expression<Func<TEntity, object>> OrderBy {  get; private set; }
 
@@ -43,6 +39,11 @@ namespace Service.Specifications
             Take = PageSize;
             Skip = (PageIndex - 1) * PageSize;     
         }
+        protected void AddInclude(Expression<Func<TEntity, object>> includeExpressions)
+        {
+            IncludeExpressions.Add(includeExpressions);
+        }
+       
 
     }
 }

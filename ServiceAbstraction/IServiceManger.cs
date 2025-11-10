@@ -12,5 +12,7 @@ namespace ServiceAbstraction
 
         public IBasketService BasketService { get; }
         public IAuthonticationService AuthonticationService { get; }
+        public IOrderService OrderService { get; }
+        public IPaymentService PaymentService { get; }
     }
 }

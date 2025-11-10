@@ -3,13 +3,14 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Shared.DTOS.BasketDTOS;
 
 namespace ServiceAbstraction
 {
     public interface IBasketService
     {
-        Task<Shared.DTOS.BasketDTOS.BasketDTO?> GetBasketAsync(string Key);
-        Task<Shared.DTOS.BasketDTOS.BasketDTO> CreateOrUpdateBasketAsync(Shared.DTOS.BasketDTOS.BasketDTO basket);
+        Task<BasketDTO?> GetBasketAsync(string Key);
+        Task<BasketDTO> CreateOrUpdateBasketAsync(BasketDTO basket);
         Task<bool> DeleteBasketAsync(string Key);
     }
 }

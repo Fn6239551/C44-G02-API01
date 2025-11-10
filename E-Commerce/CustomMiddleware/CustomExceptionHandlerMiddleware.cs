@@ -41,7 +41,7 @@ namespace E_Commerce.CustomMiddleware
 
         private static int GetBadRequestErrors(BadRequestException badRequestException, ErrorToReturn response)
         {
-            response.Errors = badRequestException.Errors;
+            response.ErrorMessage = string.Join(", ", badRequestException.Errors);
             return StatusCodes.Status400BadRequest;
         }
 
