@@ -2,18 +2,26 @@
 using ServiceAbstraction;
 using Shared;
 using Shared.DTOS;
+using Shared.ErrorModels;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Net;
 using System.Text;
 using System.Threading.Tasks;
 
+
 namespace Persentation.Controllers
 {
-    [ApiController]
-    [Route("api/[controller]")]
-    public class ProductsController(IServiceManger _serviceManger):ControllerBase
+   
+    public class ProductsController:APIBaseController
     {
+        private readonly IServiceManger _serviceManger;
+
+        public ProductsController(IServiceManger serviceManger)
+        {
+            _serviceManger = serviceManger;
+        }
         [HttpGet]
         //Get All Products
         public async Task<ActionResult<PaginateResult<ProductDto>>> GetAllProducts([FromQuery] ProductQueryParams queryParams)
@@ -22,6 +30,10 @@ namespace Persentation.Controllers
             return Ok(products);
         }
 
+        [ProducesResponseType(typeof(ErrorDetails),(int)HttpStatusCode.NotFound)]
+        [ProducesResponseType(typeof(ErrorDetails), (int)HttpStatusCode.InternalServerError)]
+        [ProducesResponseType(typeof(ValidationErrors), (int)HttpStatusCode.NotFound)]
+        [ProducesResponseType(typeof(ProductDto), (int)HttpStatusCode.NotFound)]
         [HttpGet("{id:int}")]
         public async Task<ActionResult<ProductDto>> GetProductById(int id)
         {

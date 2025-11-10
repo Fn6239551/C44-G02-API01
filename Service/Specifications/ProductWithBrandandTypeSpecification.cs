@@ -1,4 +1,4 @@
-﻿using Domain.Entities;
+﻿using Domain.Entities.ProductModule;
 using Shared;
 using Shared.Enums;
 using System;

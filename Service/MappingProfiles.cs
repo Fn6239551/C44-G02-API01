@@ -1,6 +1,8 @@
 ﻿using AutoMapper;
-using Domain.Entities;
+using Domain.Entities.BasketModule;
+using Domain.Entities.ProductModule;
 using Shared.DTOS;
+using Shared.DTOS.BasketDTOS;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -19,6 +21,12 @@ namespace Service
             //-------------------------------------
             CreateMap<ProductType, TypeDto>();
             CreateMap<ProductBrand, BrandDto>();
+
+            #region Basket
+
+            CreateMap<CustomerBasket, BasketDTO>().ReverseMap();
+            CreateMap<BasketItem, BasketItemDTO>().ReverseMap();
+            #endregion
         }
     }
 }

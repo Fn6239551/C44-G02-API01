@@ -1,4 +1,6 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using Domain.Contracts;
+using Domain.Entities.ProductModule;
+using Microsoft.EntityFrameworkCore;
 using Persistance.Data;
 using System;
 using System.Collections.Generic;
@@ -8,7 +10,7 @@ using System.Threading.Tasks;
 
 namespace Persistance
 {
-    public class Dbinitalizer : Domain.Contracts.IDbInitializer
+    public class Dbinitalizer : IDbInitializer
     {
         private readonly StoreContext _storeContext;
 
@@ -16,6 +18,12 @@ namespace Persistance
         {
             _storeContext = storeContext;
         }
+
+        public async Task IdentityDataSeed()
+        {
+            await Task.CompletedTask;
+        }
+
         public async Task InitializeAsync()
         {
             try
@@ -31,7 +39,7 @@ namespace Persistance
                 {
                     var typesData = await File.ReadAllTextAsync("D:\\C#\\Course Route\\session45API\\E-Commerce\\Infrastructure\\Persistance\\Data\\Seeding\\types.json");
 
-                    var types = System.Text.Json.JsonSerializer.Deserialize<List<Domain.Entities.ProductType>>(typesData);
+                    var types = System.Text.Json.JsonSerializer.Deserialize<List<ProductType>>(typesData);
 
                     if (types is not null && types.Any())
                     {
@@ -46,7 +54,7 @@ namespace Persistance
 
                     var BrandsData = await File.ReadAllTextAsync("D:\\C#\\Course Route\\session45API\\E-Commerce\\Infrastructure\\Persistance\\Data\\Seeding\\brands.json");
 
-                    var brands = System.Text.Json.JsonSerializer.Deserialize<List<Domain.Entities.ProductBrand>>(BrandsData);
+                    var brands = System.Text.Json.JsonSerializer.Deserialize<List<ProductBrand>>(BrandsData);
 
                     if (brands is not null && brands.Any())
                     {
@@ -59,7 +67,7 @@ namespace Persistance
                 if (!_storeContext.Products.Any())
                 {
                     var ProductsData = await File.ReadAllTextAsync("D:\\C#\\Course Route\\session45API\\E-Commerce\\Infrastructure\\Persistance\\Data\\Seeding\\products.json");
-                    var products = System.Text.Json.JsonSerializer.Deserialize<List<Domain.Entities.Product>>(ProductsData);
+                    var products = System.Text.Json.JsonSerializer.Deserialize<List<Product>>(ProductsData);
 
                     if (products is not null && products.Any())
                     {

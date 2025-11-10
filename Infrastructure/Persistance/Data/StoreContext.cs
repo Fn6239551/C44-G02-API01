@@ -1,4 +1,5 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using Domain.Entities.ProductModule;
+using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -14,9 +15,9 @@ namespace Persistance.Data
 
         }
         #region DbSets
-        public DbSet<Domain.Entities.Product> Products { get; set; }
-        public DbSet<Domain.Entities.ProductBrand> ProductBrands { get; set; }
-        public DbSet<Domain.Entities.ProductType> ProductTypes { get; set; } 
+        public DbSet<Product> Products { get; set; }
+        public DbSet<ProductBrand> ProductBrands { get; set; }
+        public DbSet<ProductType> ProductTypes { get; set; } 
         #endregion
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {

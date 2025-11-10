@@ -1,6 +1,6 @@
 ﻿using AutoMapper;
 using Domain.Contracts;
-using Domain.Entities;
+using Domain.Entities.ProductModule;
 using Domain.Exceptions;
 using Service.Specifications;
 using ServiceAbstraction;
